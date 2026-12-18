@@ -1,0 +1,12 @@
+@model IEnumerable<Movie>
+@{ ViewData["Title"] = "Movies"; }
+<h1>Movies</h1>
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-5"><input name="searchString" value="@ViewData["SearchString"]" class="form-control" placeholder="Search by title" /></div>
+    <div class="col-md-4"><select name="movieGenre" class="form-select"><option value="">All genres</option>@foreach (var genre in (IEnumerable<string>)(ViewData["Genres"] ?? Enumerable.Empty<string>())) { <option selected="@(genre == (string?)ViewData["MovieGenre"])" value="@genre">@genre</option> }</select></div>
+    <div class="col-auto"><button class="btn btn-primary" type="submit">Search</button></div>
+    <div class="col-auto"><a asp-action="Create" class="btn btn-success">Add movie</a></div>
+</form>
+<table class="table table-striped"><thead><tr><th>Title</th><th>Release date</th><th>Genre</th><th>Price</th><th>Rating</th><th></th></tr></thead><tbody>
+@foreach (var movie in Model) { <tr><td><a asp-action="Details" asp-route-id="@movie.Id">@movie.Title</a></td><td>@movie.ReleaseDate.ToString("d")</td><td>@movie.Genre</td><td>@movie.Price.ToString("C")</td><td>@movie.Rating</td><td><a asp-action="Edit" asp-route-id="@movie.Id">Edit</a> | <a asp-action="Delete" asp-route-id="@movie.Id">Delete</a></td></tr> }
+</tbody></table>

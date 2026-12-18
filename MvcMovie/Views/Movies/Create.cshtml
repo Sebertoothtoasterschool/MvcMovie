@@ -1,0 +1,4 @@
+@model Movie
+@{ ViewData["Title"] = "Add movie"; }
+<h1>Add movie</h1><form asp-action="Create" method="post">@await Html.PartialAsync("_Form", Model)</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
